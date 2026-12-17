@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ftn-detects-sport-equipment"
+version = "0.1.0"
+description = "FTN sport equipment detection pipeline: Qwen3-VL items, SAM3 cutouts, Qwen3-VL attributes, dual colour extraction and Qwen spatial colour validation"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.10",
+    "torchvision>=0.25",
+    "transformers>=4.57",
+    "accelerate",
+    "qwen-vl-utils>=0.0.14",
+    "safetensors",
+    "sentencepiece>=0.1.99",
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "tqdm>=4.60",
+    "python-dotenv>=1.0",
+    "opencv-python-headless>=4.8",
+    "colorspacious>=1.1",
+    "colour-science==0.4.6",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "pillow-avif-plugin; python_version < '3.14'",
+    "psycopg2-binary>=2.9",
+    "boto3>=1.28",
+    "xgrammar"
+]
+
+[project.optional-dependencies]
+dev = ["pyflakes", "pytest"]
+
+[project.scripts]
+ftn_detects_sport_equipment = "ftn_detects_sport_equipment.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

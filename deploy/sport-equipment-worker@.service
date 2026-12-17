@@ -1,0 +1,27 @@
+[Unit]
+Description=ftn_detects_sport_equipment %i worker
+After=network-online.target
+Wants=network-online.target
+
+# %i is the mode: worker (GPU detection) or validate (color validation backfill).
+#   systemctl --user enable --now sport-equipment-worker@worker.service sport-equipment-worker@validate.service
+[Service]
+Type=simple
+WorkingDirectory=%h/ftn_detects_sport_equipment
+EnvironmentFile=%h/.config/ftn-detects-sport-equipment.env
+Environment=PYTHONUNBUFFERED=1
+Environment=TORCHDYNAMO_DISABLE=1
+Environment=OMP_NUM_THREADS=2
+Environment=OPENBLAS_NUM_THREADS=2
+Environment=MALLOC_ARENA_MAX=2
+Environment=PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+ExecStart=%h/ftn_detects_sport_equipment/.venv/bin/ftn_detects_sport_equipment --mode %i --continuous --worker-name %H-sport-equipment-%i
+Restart=on-failure
+RestartSec=60
+Nice=10
+MemoryMax=12G
+MemorySwapMax=0
+TimeoutStopSec=45
+
+[Install]
+WantedBy=default.target

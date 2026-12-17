@@ -1,0 +1,7 @@
+.git
+.env*
+.venv
+outputs
+models
+third_party
+__pycache__
